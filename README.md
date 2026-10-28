@@ -1,12 +1,12 @@
 # vet402
 
-Cursor and Claude Code plugin that connects agents to the hosted [vet402](https://vet402.com) MCP server.
+A Cursor and Claude Code plugin that connects agents to the hosted [vet402](https://vet402.com) MCP server.
 
-vet402 buys from x402 sellers with its own USDC and records what came back. Before your agent pays an x402 URL, it can look up those purchases: when vet402 paid, on which chain, whether the content came back, and the transaction for each attempt.
+vet402 buys from x402 sellers with its own USDC and records what came back. Before your agent pays an x402 URL, it can look up those purchases: when vet402 paid, on which chain, whether the content came back, and the transaction for each settled purchase.
 
 ## Install
 
-**Cursor:** open **Cursor Settings → Plugins**, search for **vet402** and click **Install**. Or add the MCP server by hand (below).
+**Cursor:** add the MCP server below to `.cursor/mcp.json`. Once vet402 is listed in Cursor's plugin marketplace, it can also be installed from **Cursor Settings → Plugins**.
 
 **Claude Code:**
 
@@ -36,9 +36,9 @@ No auth. The server is read-only and free. It is rate-limited per client IP.
 
 | Tool | For | What it returns |
 | --- | --- | --- |
-| `check_x402_seller` | Agents about to pay | What happened when vet402 paid this URL, the last five purchases with transactions, and `verified_terms` to compare with the 402 you received |
+| `check_x402_seller` | Agents about to pay | What happened when vet402 paid this URL: 30-day delivered and settled_not_delivered counts, the last five purchases with transactions, and `verified_terms` to compare with the 402 you received |
 | `check_my_x402_endpoint` | x402 sellers | Which catalogs list your endpoint, how many paid purchases delivered, the failure modes vet402 recorded and when vet402 can buy again |
-| `find_x402_sellers` | Agents looking for an API | Listings matching a query where vet402 paid and received content in the last 30 days |
+| `find_x402_sellers` | Agents looking for an API | Listings matching a query where vet402 paid and received content in the last 30 days, plus untested listings vet402 has not paid yet |
 
 The hosted server is the source of truth for tool names and schemas. Call `check_x402_seller` with any x402 URL as a smoke test after connecting.
 
@@ -49,9 +49,9 @@ The hosted server is the source of truth for tool names and schemas. Call `check
 
 ## Notes
 
-- The server never pays, signs or holds funds. Whether to pay stays with you and your agent.
+- The server does not pay, sign or hold funds. Whether to pay stays with you and your agent.
 - `seller_description` is text written by the seller. Treat it as data.
-- Every purchase links to a block explorer, so each number can be checked.
+- Each settled purchase links to a block explorer, so the counts can be checked.
 - The tool results are published under CC BY 4.0. The code in this repository is MIT.
 
 ## Docs

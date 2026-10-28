@@ -7,6 +7,6 @@ description: When working on your own x402 endpoint, call check_my_x402_endpoint
 
 1. Call `check_my_x402_endpoint` with any URL on your host.
 2. Look at `listed_in`. If it is empty, vet402 did not find the endpoint in the catalogs it reads (`listing_sources` in the answer names them).
-3. Look at `l0`. It counts how many listings answered with a valid 402 (`pass`) and how many did not (`fail`) when vet402 asked without paying.
+3. Look at `l0`. It counts the listings by what happened when vet402 asked without paying: `pass` (a valid 402), `fail`, `unverified` and `not_probed`.
 4. Look at `l1` and `l1_failure_modes`. They show how many times vet402 paid and how many times content came back.
 5. Each failure mode has its own `fix_first_url`. Start with the mode that has the highest `count`, then check `listings[].next_purchase_earliest_at` to see when vet402 can buy again.
