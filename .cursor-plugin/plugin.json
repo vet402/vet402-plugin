@@ -7,7 +7,7 @@
     "grokbot": "0.52.0",
     "sand": "0.52.0"
   },
-  "description": "Before your agent pays an x402 URL, see what happened when vet402 paid it: whether the content came back, with the transaction for each settled purchase.",
+  "description": "Before your agent pays an x402 URL, see what happened when vet402 paid it: whether the content came back, with the transaction link where one is recorded.",
   "author": {
     "name": "vet402",
     "email": "support@vet402.com"
