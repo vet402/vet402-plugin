@@ -1,0 +1,14 @@
+{
+  "name": "vet402",
+  "version": "1.0.0",
+  "description": "Before your agent pays an x402 URL, see what happened when vet402 paid it: whether the content came back, with the transaction for each attempt.",
+  "author": {
+    "name": "vet402",
+    "email": "support@vet402.com"
+  },
+  "homepage": "https://vet402.com/docs/mcp",
+  "repository": "https://github.com/kzmttkc/vet402-plugin",
+  "license": "MIT",
+  "keywords": ["x402", "payments", "agents", "mcp"],
+  "mcpServers": "./mcp.json"
+}

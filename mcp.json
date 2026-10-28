@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vet402": {
+      "type": "http",
+      "url": "https://vet402.com/mcp"
+    }
+  }
+}

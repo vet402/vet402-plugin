@@ -1,0 +1,14 @@
+{
+  "name": "vet402",
+  "owner": {
+    "name": "vet402",
+    "email": "support@vet402.com"
+  },
+  "plugins": [
+    {
+      "name": "vet402",
+      "source": "./",
+      "description": "Before your agent pays an x402 URL, see what happened when vet402 paid it: whether the content came back, with the transaction for each attempt."
+    }
+  ]
+}
