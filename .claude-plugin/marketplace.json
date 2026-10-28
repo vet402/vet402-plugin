@@ -8,7 +8,7 @@
     {
       "name": "vet402",
       "source": "./",
-      "description": "Before your agent pays an x402 URL, see what happened when vet402 paid it: whether the content came back, with the transaction link where one is recorded."
+      "description": "Before your agent pays an x402 URL, see what happened when vet402 paid it: whether the content came back, and the transaction link where one is recorded."
     }
   ]
 }
