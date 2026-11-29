@@ -1,7 +1,7 @@
 {
   "name": "vet402",
   "displayName": "vet402",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minClientVersions": {
     "cursor": "3.13.0",
     "grokbot": "0.52.0",
@@ -13,12 +13,23 @@
     "email": "support@vet402.com"
   },
   "homepage": "https://vet402.com/docs/mcp",
-  "repository": "https://github.com/kzmttkc/vet402-plugin",
+  "repository": "https://github.com/vet402/vet402-plugin",
   "license": "MIT",
   "logo": "assets/logo.png",
-  "keywords": ["x402", "payments", "agents", "mcp", "usdc", "delivery"],
+  "keywords": [
+    "x402",
+    "payments",
+    "agents",
+    "mcp",
+    "usdc",
+    "delivery"
+  ],
   "category": "integrations",
-  "tags": ["x402", "payments", "mcp"],
+  "tags": [
+    "x402",
+    "payments",
+    "mcp"
+  ],
   "skills": "./skills/",
   "mcpServers": "./mcp.json"
 }

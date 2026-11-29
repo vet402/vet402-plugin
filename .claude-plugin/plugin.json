@@ -1,14 +1,27 @@
 {
   "name": "vet402",
-  "version": "1.0.0",
+  "displayName": "vet402",
+  "version": "1.1.0",
   "description": "Before your agent pays an x402 URL, see what happened when vet402 paid it: whether the content came back, and the transaction link where one is recorded.",
   "author": {
     "name": "vet402",
     "email": "support@vet402.com"
   },
   "homepage": "https://vet402.com/docs/mcp",
-  "repository": "https://github.com/kzmttkc/vet402-plugin",
+  "repository": "https://github.com/vet402/vet402-plugin",
   "license": "MIT",
-  "keywords": ["x402", "payments", "agents", "mcp"],
+  "keywords": [
+    "x402",
+    "payments",
+    "agents",
+    "mcp",
+    "usdc",
+    "delivery"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://vet402.com/docs/mcp",
+  "supportUrl": "https://vet402.com/legal/notice",
+  "privacyPolicyUrl": "https://vet402.com/legal/privacy",
+  "termsOfServiceUrl": "https://vet402.com/legal/terms",
   "mcpServers": "./mcp.json"
 }

@@ -10,5 +10,6 @@
       "source": "./",
       "description": "Before your agent pays an x402 URL, see what happened when vet402 paid it: whether the content came back, and the transaction link where one is recorded."
     }
-  ]
+  ],
+  "description": "The vet402 plugin: check an x402 URL before your agent pays it."
 }
