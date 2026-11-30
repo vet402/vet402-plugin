@@ -1,21 +1,39 @@
 # vet402
 
-A Cursor and Claude Code plugin that connects agents to the hosted [vet402](https://vet402.com) MCP server.
+A Claude Code, Cursor and Gemini CLI plugin that connects agents to the hosted [vet402](https://vet402.com) MCP server.
 
 vet402 buys from x402 sellers with its own stablecoins (USDC on most chains, RLUSD on XRPL) and records what came back. Before your agent pays an x402 URL, it can see whether vet402 paid the same URL and got nothing back. It looks up those purchases: when vet402 paid, on which chain, whether the content came back, and the transaction link where one is recorded.
 
 ## Install
 
-**Cursor:** add the MCP server below to `.cursor/mcp.json`. Once vet402 is listed in Cursor's plugin marketplace, it can also be installed from **Cursor Settings → Plugins**.
-
-**Claude Code:**
+**Claude Code** (plugin with the MCP server and both skills):
 
 ```
-/plugin marketplace add kzmttkc/vet402-plugin
+/plugin marketplace add vet402/vet402-plugin
 /plugin install vet402@vet402
 ```
 
 Or add only the MCP server: `claude mcp add --transport http vet402 https://vet402.com/mcp`
+
+**Cursor:** open this link to add the MCP server, or add the object under MCP below to `.cursor/mcp.json`.
+
+```
+cursor://anysphere.cursor-deeplink/mcp/install?name=vet402&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vdmV0NDAyLmNvbS9tY3AifQ==
+```
+
+**Gemini CLI** (extension with the MCP server and both skills):
+
+```
+gemini extensions install https://github.com/vet402/vet402-plugin
+```
+
+**Skills only** (any agent the skills CLI supports):
+
+```
+npx skills add vet402/vet402-plugin
+```
+
+The skill `check-x402-before-paying` is also served at https://vet402.com/.well-known/agent-skills/check-x402-before-paying/SKILL.md. Without the MCP server it calls `GET https://vet402.com/api/v1/check?url=...`, which needs no key.
 
 ## MCP
 
@@ -46,7 +64,7 @@ The hosted server is the source of truth for tool names and schemas. Call `check
 
 ## Skills
 
-- `check-before-paying-x402`: call `check_x402_seller` before paying, and show the user `reason_codes` on WARN or BLOCK.
+- `check-x402-before-paying`: call `check_x402_seller` before paying. Do not pay on BLOCK. Show the user `reason_codes` on WARN.
 - `fix-my-x402-endpoint`: for sellers, read `listed_in`, `l0` and the failure modes, then fix in order.
 
 ## Notes
