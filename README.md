@@ -27,10 +27,10 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=vet402&config=eyJ0eXBlIjoiaH
 gemini extensions install https://github.com/vet402/vet402-plugin
 ```
 
-**Skills only** (any agent the skills CLI supports):
+**Skills only**: save SKILL.md into the skills folder of your agent.
 
 ```
-npx skills add vet402/vet402-plugin
+curl -sL https://vet402.com/.well-known/agent-skills/check-x402-before-paying/SKILL.md -o SKILL.md
 ```
 
 The skill `check-x402-before-paying` is also served at https://vet402.com/.well-known/agent-skills/check-x402-before-paying/SKILL.md. Without the MCP server it calls `GET https://vet402.com/api/v1/check?url=...`, which needs no key.
