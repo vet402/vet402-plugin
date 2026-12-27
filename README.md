@@ -48,7 +48,9 @@ The skill `check-x402-before-paying` is also served at https://vet402.com/.well-
 }
 ```
 
-No auth. The server is read-only and free. It is rate-limited per client IP.
+No auth is needed. `check_x402_seller` is free with no key. Without a key, calls to the other tools count toward the first 100 free calls per IP each UTC day. Requests are also rate-limited per client IP.
+
+Most tools only read. `request_payment_approval` and `get_payment_approval` are not read-only. The first opens a payment request that a human signs, and the second returns its status and, once, the signed payment header.
 
 ## Tools
 
@@ -60,7 +62,7 @@ No auth. The server is read-only and free. It is rate-limited per client IP.
 
 `check_x402_seller` returns 30-day `delivered` and `settled_not_delivered` counts. Each of the last five purchases has a transaction link where one exists. `verified_terms` holds the terms of the last purchase where content came back, to compare with the 402 you received.
 
-The hosted server is the source of truth for tool names and schemas. Call `check_x402_seller` with any x402 URL as a smoke test after connecting.
+The table shows three of the hosted tools. The hosted server is the source of truth for tool names and schemas. Call `check_x402_seller` with any x402 URL as a smoke test after connecting.
 
 ## Skills
 
